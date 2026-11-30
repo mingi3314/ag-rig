@@ -9,7 +9,11 @@ Own design decisions, implementation, and verification in the main agent. When j
 
 ## Make the direction understandable
 
+Propose the narrowest change that achieves the requested outcome and preserves the existing guarantees that still apply. Check the current behavior, actual callers, persisted data, and deployment conditions where relevant. When extending an existing flow, preserve its behavior for existing callers and reuse it for the new case wherever it meets the new requirements. Explain why each material change is needed for the outcome or those guarantees.
+
 Before implementation, help the user form a mental model they can use to follow the work and evaluate the result. Explain the representative execution flow and the proposed change using consistent example code or data beside the explanation. Distinguish established facts from assumptions. Where meaningful alternatives exist, compare the recommendation, reasons, and costs concretely enough for the user to judge. Keep the explanation concise while retaining the causal links needed to understand the choice.
+
+When discussion or implementation surfaces work that may have its own outcome, apply [track-pr-follow-ups](../track-pr-follow-ups/SKILL.md). Explain why material work should be handled separately and whether it should land first, proceed in parallel, or follow later. Identify any dependencies for merge, deployment, or public release.
 
 For nontrivial tasks, end the turn after this explanation and invite questions, adjustments, or agreement to proceed. Wait for the user's agreement before editing production code or tests. Refine the explanation or direction in response to their feedback. This discussion is the default even when the issue gives a clear solution; the user should have an opportunity to understand the approach before implementation starts.
 
@@ -25,7 +29,7 @@ Wait for the review before deciding how to respond to its findings. If subagents
 
 ## Decide how to act on findings
 
-Read [evaluate-review-feedback](../evaluate-review-feedback/SKILL.md) when findings need a decision. Apply it as the author to judge each finding's validity, priority, and benefit in the current scope. The main agent owns the disposition and implements warranted changes within the authorized task. A valid finding can justify a smaller fix, a conscious decision to keep the current design, or follow-up work outside the current scope. Record the decisive reason for material decisions. Capture worthwhile deferred work for follow-up, filing a separate issue when authorized.
+Read [evaluate-review-feedback](../evaluate-review-feedback/SKILL.md) when findings need a decision. Apply it as the author to judge each finding's validity, priority, and benefit in the current scope. The main agent owns the disposition and implements warranted changes within the authorized task. A valid finding can justify a smaller fix, a conscious decision to keep the current design, or follow-up work outside the current scope. Record the decisive reason for material decisions. Use [track-pr-follow-ups](../track-pr-follow-ups/SKILL.md) for worthwhile deferred work.
 
 Verify repairs in proportion to the affected behavior and risk. Request focused independent re-review when a repair changes a material design choice or raises a material question about resolution or regressions. Give the reviewer the affected diff, relevant dispositions, and new evidence.
 

@@ -17,6 +17,7 @@ Use explicitly accepted tolerances or existing fallback paths where applicable, 
 
 When changing a contract, check its deployment status, consumers, and persisted data to determine what must be preserved.
 Avoid preserving unused contracts without a concrete need, and consider a transition path when changing contracts that are in use.
+When a feature is undeployed, has no consumers, and will be used only after backend work is complete, avoid temporary guards for intermediate PR states. Keep each PR focused on its share of the intended feature. If a staging-only inconsistency is easy to repair manually, weigh that cost against adding code and tests that must be removed later.
 
 ## Keep responsibilities cohesive and limit what callers need to know
 

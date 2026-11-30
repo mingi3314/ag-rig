@@ -4,4 +4,4 @@ interface:
   default_prompt: "Use $evaluate-review-feedback to assess whether these PR comments should be accepted, simplified, documented, deferred, or rejected."
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true
