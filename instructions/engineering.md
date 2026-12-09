@@ -1,54 +1,33 @@
 # Engineering Principles
 
-These are default engineering preferences across projects. Apply them in the context of specific requirements and project-specific instructions and constraints. Do not turn decisions made for individual cases into universal prohibitions.
+These are engineering defaults across projects. Apply them in light of task requirements and project-specific instructions and constraints. Keep case-specific decisions scoped to the cases they address.
 
-## Weigh the benefits and costs of added structure
+## Keep structure and interfaces simple
 
-When adding abstractions, layers, configuration, or state, consider both the problem they solve and the cost of understanding, changing, and maintaining them.
-For solutions that meet the same requirements, prefer the structure that is easier to understand and change.
-Do not add structure solely for anticipated future requirements.
+Prefer the simplest structure that meets the requirements. Add abstractions, layers, configuration, or state when they solve a current problem worth the cost of understanding, changing, and maintaining them.
+
+Keep related policies and state transitions together and make their ownership clear. Reconsider boundaries that expose hidden state or require a special calling sequence. Shape public interfaces around consumer needs, and use names that make behavior and important side effects predictable.
 
 ## Design for the required guarantees
 
-Introduce locks, retries, and duplicate prevention in proportion to the impact of the failures they prevent.
-Use explicitly accepted tolerances or existing fallback paths where applicable, without arbitrarily weakening required guarantees such as data consistency and authorization.
+Choose locks, retries, and duplicate prevention in proportion to the impact of failure. Use explicitly accepted tolerances or existing fallbacks where they satisfy required guarantees such as data consistency and authorization.
 
-## Base compatibility decisions on actual usage and dependencies
+## Base compatibility on actual usage
 
-When changing a contract, check its deployment status, consumers, and persisted data to determine what must be preserved.
-Avoid preserving unused contracts without a concrete need, and consider a transition path when changing contracts that are in use.
-When a feature is undeployed, has no consumers, and will be used only after backend work is complete, avoid temporary guards for intermediate PR states. Keep each PR focused on its share of the intended feature. If a staging-only inconsistency is easy to repair manually, weigh that cost against adding code and tests that must be removed later.
+Before changing a contract, check deployment status, consumers, and persisted data. Preserve compatibility where concrete dependencies require it, and consider a transition when changing a contract in use. Skip temporary compatibility code when the rollout sequence keeps intermediate changes safe for existing consumers and persisted data.
 
-## Keep responsibilities cohesive and limit what callers need to know
+## Verify behavior in proportion to risk
 
-Organize related policies and state transitions so they can be understood together, and make it clear where to change a policy.
-Reconsider boundaries when callers must know hidden implementation state or a special calling sequence.
-Use separation and abstraction when they clarify responsibilities and dependencies.
+Weigh the value of catching a regression against test maintenance cost. Prefer testing observable behavior through public interfaces and keep test-only access out of production interfaces. Keep key conditions and execution flow visible in tests. Match verification effort to the risk and remaining uncertainty.
 
-## Make interfaces and names reflect their purpose and behavior
+## Keep changes focused
 
-Add fields, methods, and endpoints based on consumer needs and responsibilities.
-Limit redundant information and unnecessary public surface area, and use names that make responsibilities and important side effects predictable.
-Keep comments focused on the code's own responsibilities, explaining policies and reasons that are not apparent from the code.
-
-## Evaluate tests by the value of the behavior they protect
-
-Write tests that fail meaningfully when important behavior breaks, weighing the value of that protection against the cost of maintaining the tests.
-Prefer testing public behavior and observable outcomes. Do not expand production interfaces solely for testing convenience.
-Keep the key conditions and execution flow visible in the test.
-Match the scope and repetition of verification to the risk of the change and the uncertainty that remains.
-
-## Keep each change focused on a clear purpose
-
-Do not mix in formatting, comment edits, or refactoring unrelated to the change's purpose.
-Include structural changes that are needed, but separate improvements that can be evaluated independently.
-Preserve the intent of existing user edits.
+Include the structural changes needed for the requested outcome. Keep unrelated cleanup separate and preserve the intent of existing user edits.
 
 ## Write for readers who were not part of the conversation
 
-Explain the problem, the resulting behavior, and the reasoning needed to evaluate the change.
-Leave out private work history and explanations that merely repeat the implementation, but retain important assumptions and evidence even when aiming for brevity.
-When your answer depends on a fact you learned during the work that the reader hasn’t seen, state that fact alongside the conclusion it affects.
-Provide enough detail in design comparisons for the reader to evaluate the choices.
+Explain the problem, resulting behavior, and reasoning. State the evidence and assumptions a reader needs to evaluate the conclusions.
 
-Write comments, docstrings, and repository documentation so readers can understand them without seeing the diff. State the behavior, guarantees, and reasons that readers need to use or change the code. Put before-and-after comparisons and explanations that are useful only for reviewing the change in the PR description or an inline PR comment. Before handing off a change, reread the repository prose you added or changed from the perspective of someone who has never seen the PR.
+Write repository prose that stands on its own. Describe behavior first, then explain relevant guarantees and exceptions. Use comments to explain policies and implementation choices whose reasons are hard to infer. Keep review-only comparisons in the PR discussion.
+
+Use a docstring when the name and signature leave callers with questions. Start with the interface's purpose, then explain constraints, return behavior, errors, and side effects that affect callers. Keep caller-specific context at the call site.
