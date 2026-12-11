@@ -52,12 +52,6 @@ to replace them. Restart the coding tool if new skills do not appear.
 
 ## Update and edit
 
-If `skul status --global` lists a bundle named `ag-rig` from before the
-repository rename, preview its removal with
-`skul remove mingi3314/ag-rig --global --dry-run`. Back up any local edits
-to the installed files, run `skul remove mingi3314/ag-rig --global`, and
-reinstall below with the same `--agent` choices.
-
 ```sh
 # Fetch the latest source and reinstall for Codex.
 skul add mingi3314/ag-wear --global --agent codex
