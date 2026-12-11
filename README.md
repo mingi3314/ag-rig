@@ -1,4 +1,4 @@
-# ag-rig
+# Agwear
 
 My personal setup for AI coding tools: reusable skills, standing instructions,
 and tool configuration, versioned together and installed across machines with
@@ -22,19 +22,17 @@ installed `ego-browser` skill and ego lite CLI for browser execution.
 
 ## Install
 
-Requires Node.js 20+, Git, and access to this repository. While the repository
-is private, authenticate Git over HTTPS first (for example, with
-`gh auth login` and `gh auth setup-git`), or use Skul's `--ssh` option with an
-authorized SSH key.
+Requires Node.js 20+ and Git. The public Agwear repository can be installed
+over HTTPS without GitHub authentication.
 
 ```sh
 npm install --global @solaqua/skul@0.4.3
 
 # Preview the files and instructions to install.
-skul add mingi3314/ag-rig --global --agent codex --dry-run
+skul add mingi3314/ag-wear --global --agent codex --dry-run
 
 # Install for Codex across projects on this machine.
-skul add mingi3314/ag-rig --global --agent codex
+skul add mingi3314/ag-wear --global --agent codex
 skul status --global
 ```
 
@@ -56,7 +54,7 @@ to replace them. Restart the coding tool if new skills do not appear.
 
 ```sh
 # Fetch the latest source and reinstall for Codex.
-skul add mingi3314/ag-rig --global --agent codex
+skul add mingi3314/ag-wear --global --agent codex
 skul status --global
 ```
 
@@ -69,8 +67,8 @@ changes.
 Clone the source repository to edit it:
 
 ```sh
-git clone https://github.com/mingi3314/ag-rig.git ~/workspace/ag-rig
-cd ~/workspace/ag-rig
+git clone https://github.com/mingi3314/ag-wear.git ~/workspace/ag-wear
+cd ~/workspace/ag-wear
 ```
 
 Skul installs copies. Editing an installed skill does not update this repository;
@@ -79,8 +77,7 @@ The previous symlink-based `install.sh` has been replaced by Skul.
 
 ## Sharing and scope
 
-People with repository access can use the same installation commands. A public
-repository allows others to reuse or fork the setup without being collaborators.
+Anyone can use the same installation commands or fork the public repository.
 
 Keep reusable instructions, workflows, and non-secret configuration here.
 Keep credentials, API tokens, authenticated configuration, and machine-specific
