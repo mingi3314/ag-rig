@@ -5,7 +5,7 @@ description: Carry out a coding task by agreeing on a direction, implementing it
 
 # Discuss Build Review
 
-Own design decisions, implementation, and verification in the main agent. When joining existing work, start at the relevant stage and carry forward agreed requirements and decisions.
+The coordinating agent owns the design decisions and the verified result. Implement directly or delegate according to the active workflow. When joining existing work, start at the relevant stage and carry forward agreed requirements and decisions.
 
 ## Make the direction understandable
 
@@ -25,13 +25,13 @@ Skip this exchange for trivial tasks with no meaningful behavior or design choic
 
 Once the initial implementation and appropriate author checks are ready, identify the requested PR, branch, commit, or worktree changes, including any new task files. Keep unrelated edits outside the review.
 
-Read [pr-review-v2](../pr-review-v2/SKILL.md) and use its review contract, perspectives, and synthesis. For a small, obvious change, delegate all perspectives to one independent reviewer. When the skill calls for separate perspective reviewers, launch them directly from the main agent and synthesize their findings. Give reviewers fresh context with the original request, agreed requirements and constraints, relevant engineering guidance, and access to the actual diff and surrounding code.
+Read [pr-review-v2](../pr-review-v2/SKILL.md) and use its review contract, perspectives, and synthesis. For a small, obvious change, delegate all perspectives to one independent reviewer. When the skill calls for separate perspective reviewers, the coordinating agent launches them directly and synthesizes their findings. Give reviewers fresh context with the original request, agreed requirements and constraints, relevant engineering guidance, and access to the actual diff and surrounding code.
 
 Wait for the review before deciding how to respond to its findings. If subagents are unavailable, disclose that limitation at handoff.
 
 ## Decide how to act on findings
 
-Read [evaluate-review-feedback](../evaluate-review-feedback/SKILL.md) when findings need a decision. Apply it as the author to judge each finding's validity, priority, and benefit in the current scope. The main agent owns the disposition and implements warranted changes within the authorized task. A valid finding can justify a smaller fix, a conscious decision to keep the current design, or follow-up work outside the current scope. Record the decisive reason for material decisions. Use [track-pr-follow-ups](../track-pr-follow-ups/SKILL.md) for worthwhile deferred work.
+Read [evaluate-review-feedback](../evaluate-review-feedback/SKILL.md) when findings need a decision. Apply it as the author to judge each finding's validity, priority, and benefit in the current scope. The coordinating agent owns the disposition and ensures warranted fixes are made through the active workflow within the authorized task. A valid finding can justify a smaller fix, a conscious decision to keep the current design, or follow-up work outside the current scope. Record the decisive reason for material decisions. Use [track-pr-follow-ups](../track-pr-follow-ups/SKILL.md) for worthwhile deferred work.
 
 Verify repairs in proportion to the affected behavior and risk. Request focused independent re-review when a repair changes a material design choice or raises a material question about resolution or regressions. Give the reviewer the affected diff, relevant dispositions, and new evidence.
 
@@ -43,4 +43,4 @@ Summarize the resulting behavior and important reasons, verification and its lim
 
 ## Handle feedback after handoff
 
-Continue from the agreed direction and prior review. For a local, well-understood adjustment, make the change directly and check the affected behavior or artifact. A wording change may only need a diff check. A localized bug fix with clear expected behavior may need a targeted test. Reopen the direction discussion if the follow-up requires a material change to the agreed approach. Use independent review of the affected diff when a follow-up changes an important contract or guarantee, introduces material risk or uncertainty, or the user requests it.
+Continue from the agreed direction and prior review. For a local, well-understood adjustment, use the active workflow and check the affected behavior or artifact. A wording change may only need a diff check. A localized bug fix with clear expected behavior may need a targeted test. Reopen the direction discussion if the follow-up requires a material change to the agreed approach. Use independent review of the affected diff when a follow-up changes an important contract or guarantee, introduces material risk or uncertainty, or the user requests it.

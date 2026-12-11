@@ -41,7 +41,7 @@ Do not add features, fix bugs, change schemas, change public contracts, or impro
 3. Check test coverage before editing production code.
    - Inspect whether existing tests cover the selected targets and the behavior invariants.
    - If coverage is sufficient, run the relevant tests first to establish a baseline.
-   - If coverage is insufficient for behavior-sensitive logic, stop before production-code edits and ask the user for permission to add tests. The user-facing checkpoint must be written in Korean using the format in "Human Checkpoint". Report the target, protected behaviors, tests found, missing tests, and proposed tests.
+   - Apply the [test-safety checkpoint](references/test-safety.md#when-to-stop-and-ask) when new behavior tests are needed before editing. Ask for approval in Korean using the format in "Human Checkpoint".
    - Do not add missing behavioral tests without user confirmation when the user asked for refactoring only.
    - Existing test maintenance caused by the refactor, such as import updates or renamed helper references, does not require a separate checkpoint.
 

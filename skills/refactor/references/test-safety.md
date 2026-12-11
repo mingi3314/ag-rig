@@ -15,12 +15,9 @@ Coverage is not sufficient when tests only check construction, mocks, snapshots 
 
 ## When to Stop and Ask
 
-Stop before production-code edits and ask for permission to add tests when:
+When a behavior-sensitive refactor needs new behavioral tests to verify that the affected invariants are preserved, stop before production-code edits and ask for approval to add the tests.
 
-- The refactor touches business rules, state transitions, persistence behavior, external payloads, authorization, financial calculations, retries, idempotency, or concurrency.
-- Existing tests do not execute the selected path.
-- Existing tests execute the path but do not assert the invariant that could change.
-- The only available verification is manual inspection and the code is behavior-sensitive.
+Assess the available evidence against the behavior that could change. For business rules, state transitions, persistence, external payloads, authorization, financial calculations, retries, idempotency, and concurrency, check whether existing verification exercises the affected paths and demonstrates the invariants at risk.
 
 It is usually acceptable to continue without a checkpoint for purely mechanical changes where static tooling provides strong protection, such as local renames, import moves, extracting a private helper without changing expressions, or updating tests after a symbol move.
 
