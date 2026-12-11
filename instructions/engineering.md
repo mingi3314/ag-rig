@@ -30,4 +30,4 @@ Explain the problem, resulting behavior, and reasoning. State the evidence and a
 
 Write repository prose that stands on its own. Describe behavior first, then explain relevant guarantees and exceptions. Use comments to explain policies and implementation choices whose reasons are hard to infer. Keep review-only comparisons in the PR discussion.
 
-Use a docstring when the name and signature leave callers with questions. Start with the interface's purpose, then explain constraints, return behavior, errors, and side effects that affect callers. Keep caller-specific context at the call site.
+Apply the `write-docstrings` skill when writing or revising docstrings.
